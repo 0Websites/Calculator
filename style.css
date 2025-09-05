@@ -1,0 +1,246 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100%;
+  background-image: linear-gradient(top, #edecec, #cecbc9);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 80px;
+  font-family: 'poppins';
+}
+
+/* ================= CALCULATOR ================= */
+.calculator {
+  width: 60%;
+  height: 600px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: linear-gradient(#fefefe, #fff);
+  border-radius: 30px;
+  box-shadow: inset 10px 10px 20px #95959514, inset -10px -10px 20px #95959537;
+  border: 1px solid #00000007;
+  transition: .3s all;
+}
+
+.display {
+  width: 100%;
+  height: 100px;
+  font-size: 3.5rem;
+  text-align: right;
+  padding: 20px;
+  border: none;
+  border-radius: 15px;
+  color: rgb(255, 255, 255);
+  background: #000000;
+  box-shadow: inset 3px 3px 0px rgba(0, 0, 0, 0.1),
+              inset -3px -3px 0px rgba(255, 255, 255, 0.8);
+}
+
+.buttons {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.button {
+  color: rgb(158, 158, 158);
+  font-weight: bold;
+  font-size: 36px;
+  text-align: center;
+  background-color: #f4f5f6;
+  display: block;
+  padding: 10px;
+  border-radius: 20px;
+  border: 0;
+  cursor: pointer;
+  position: relative;
+  transition: 0.13s ease-in-out;
+  box-shadow: 0px 8px 10px 0px rgba(0, 0, 0, 0.207), inset 0px 4px 1px 1px white, inset 0px -3px 1px 1px rgba(204,198,197,.5);
+}
+
+.button:active,
+.button.active {
+  scale: 0.95;
+  text-shadow: 0 0 5px rgba(255, 0, 0, 0.159);
+  color: rgb(255, 0, 60);
+}
+
+#equal {
+  grid-column: span 2;
+  border-radius: 30px;
+  background: rgb(255, 0, 60);
+  box-shadow: 0px 8px 10px 0px rgba(0, 0, 0, 0.207), inset 0px 4px 1px 1px rgba(86, 0, 0, 0.229), inset 0px -3px 1px 1px rgba(149, 22, 0, 0.5);
+  color: #fff;
+}
+
+/* ================= DARK MODE ================= */
+body.dark-mode {
+  background: #1e1e1e;
+  color: #ffffff;
+  
+}
+body.dark-mode .calculator{
+  background: #1a1a1a;
+  box-shadow: inset 20px 20px 30px #323232, inset -20px -20px 30px #161616;
+  border: 1px solid #3a3a3a;
+}
+
+body.dark-mode .display {
+  background: #000000;
+  color: #ffffff;
+  box-shadow: inset 3px 3px 0px rgba(0, 0, 0, 0.4),
+              inset -3px -3px 0px rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .button {
+  background: #1a1a1a;
+   box-shadow: 0px 8px 10px 0px rgba(0, 0, 0, 0.207), inset 0px 4px 1px 1px rgb(54, 54, 54), inset 0px -3px 1px 1px rgba(83, 83, 83, 0.5);
+}
+body.dark-mode .main-buttons div {
+  background: #1a1a1a;
+   box-shadow: 0px 8px 10px 0px rgba(0, 0, 0, 0.207), inset 0px 4px 1px 1px rgb(54, 54, 54), inset 0px -3px 1px 1px rgba(83, 83, 83, 0.5);
+}
+
+body.dark-mode #button-bg {
+   box-shadow: 0px 8px 10px 0px rgba(0, 0, 0, 0.207), inset 0px 4px 1px 1px rgb(54, 54, 54), inset 0px -3px 1px 1px rgba(83, 83, 83, 0.5);
+}
+
+body.dark-mode #history {
+  background: #1a1a1a;
+  box-shadow: inset 20px 20px 30px #323232, inset -20px -20px 30px #161616;
+  border: 1px solid #3a3a3a;
+}
+body.dark-mode .history-item {
+  background: #232323;
+  color: #fff;
+  box-shadow: inset 3px 3px 0px rgba(0, 0, 0, 0.1),
+              inset -3px -3px 0px rgba(40, 40, 40, 0.8);
+  border: 1px solid #3a3a3a;
+}
+
+/* ================= HAMBURGER + SIDEBAR ================= */
+.hamburger {
+  font-size: 24px;
+  padding: 10px 15px;
+  cursor: pointer;
+  background: #f0f0f0;
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  border-radius: 5px;
+  z-index: 1000;
+}
+
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -250px; /* hidden by default */
+  width: 250px;
+  height: 100%;
+  background: #f9f9f94f;
+  padding: 80px 20px;
+  transition: left 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 999;
+  backdrop-filter: blur(10px);
+  border-right: 1px solid #ffa50040;
+}
+.sidebar div {
+  margin-top: 30px;
+  color: #1a1a1a;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+/* ================= HISTORY BOX ================= */
+/* ================= HISTORY BOX ================= */
+#history {
+  width: 15%;
+  background: linear-gradient(#fefefe, #fff);
+  border-radius: 30px;
+  box-shadow: inset 10px 10px 20px #95959514, 
+              inset -10px -10px 20px #95959537;
+  border: 1px solid #00000007;
+  padding: 20px;
+  margin-left: 10px;
+
+  /* animation defaults */
+  transition: transform 0.6s ease, opacity 0.6s ease;
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+  z-index: -3;
+}
+
+.history-item {
+  margin: 10px;
+  background-color: #f4f5f6;
+  padding: 10px;
+  border-radius: 20px;
+  box-shadow: 0px 8px 10px 0px rgba(0, 0, 0, 0.207),
+              inset 0px 4px 1px 1px white, 
+              inset 0px -3px 1px 1px rgba(204,198,197,.5);
+
+  /* smooth appearance */
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* hidden state */
+#history.hidden {
+  transform: translateX(-10%);
+  opacity: 0;
+  pointer-events: none; /* so it doesn’t block */
+}
+
+.history-item.hidden {
+  transform: translateY(20px);
+  opacity: 0;
+}
+
+
+.main-buttons{
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  gap: 30px;
+  display: grid;
+
+}
+
+
+.main-buttons div{
+  box-shadow: 0px 8px 10px 0px rgba(0, 0, 0, 0.207),
+              inset 0px 4px 1px 1px white, 
+              inset 0px -3px 1px 1px rgba(204,198,197,.5);
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  width: 50px;
+  height: 50px;
+  text-align: center;
+  font-size: 24px;
+  color: #828282;
+}
+
+.main-buttons div:active{
+  color: rgb(255, 0, 60);
+}

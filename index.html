@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Screen White Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abel&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="main-buttons">
+    <div id="fullscreenToggle">⛶</div>
+    <div id="clearHistory">C</div>
+    <div id="historyToggle">◴</div>
+    <div id="darkToggle">◓</div>
+  </div>
+
+
+  <!-- ✅ Calculator -->
+  <div class="calculator">
+    <input type="text" class="display" id="display" disabled>
+    <div class="buttons">
+      <button class="button">(</button>
+      <button class="button">)</button>
+      <button class="button">C</button>
+      <button class="button">/</button>
+
+      <button class="button" id="button-bg">7</button>
+      <button class="button" id="button-bg">8</button>
+      <button class="button" id="button-bg">9</button>
+      <button class="button">*</button>
+
+      <button class="button" id="button-bg">4</button>
+      <button class="button" id="button-bg">5</button>
+      <button class="button" id="button-bg">6</button>
+      <button class="button">-</button>
+
+      <button class="button" id="button-bg">1</button>
+      <button class="button" id="button-bg">2</button>
+      <button class="button" id="button-bg">3</button>
+      <button class="button">+</button>
+
+      <button class="button" id="button-bg">0</button>
+      <button class="button" id="button-bg">.</button>
+      <button id="equal" class="button">=</button>
+    </div>
+  </div>
+
+  <!-- ✅ History Box (Hidden by default) -->
+  <div id="history" class="hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
