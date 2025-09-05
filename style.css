@@ -23,9 +23,9 @@ body {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  background: linear-gradient(#fefefe, #fff);
+  background: linear-gradient(#FFC107, #ff9800);
   border-radius: 30px;
-  box-shadow: inset 10px 10px 20px #95959514, inset -10px -10px 20px #95959537;
+  box-shadow: inset 10px 10px 20px #ffffff8a, inset -10px -10px 20px #95959537;
   border: 1px solid #00000007;
   transition: .3s all;
 }
@@ -78,7 +78,7 @@ body {
 #equal {
   grid-column: span 2;
   border-radius: 30px;
-  background: rgb(255, 0, 60);
+  background: rgb(255 220 0);
   box-shadow: 0px 8px 10px 0px rgba(0, 0, 0, 0.207), inset 0px 4px 1px 1px rgba(86, 0, 0, 0.229), inset 0px -3px 1px 1px rgba(149, 22, 0, 0.5);
   color: #fff;
 }
@@ -243,4 +243,5 @@ body.dark-mode .history-item {
 
 .main-buttons div:active{
   color: rgb(255, 0, 60);
+
 }
