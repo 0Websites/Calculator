@@ -39,7 +39,7 @@ body {
   border: none;
   border-radius: 15px;
   color: rgb(255, 255, 255);
-  background: #000000;
+  background: #291e1ede;
   box-shadow: inset 3px 3px 0px rgba(0, 0, 0, 0.1),
               inset -3px -3px 0px rgba(255, 255, 255, 0.8);
 }
@@ -245,3 +245,4 @@ body.dark-mode .history-item {
   color: rgb(255, 0, 60);
 
 }
+
